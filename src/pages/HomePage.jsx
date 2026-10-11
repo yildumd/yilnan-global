@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiArrowUpRight, FiSun, FiBox } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiSun, FiBox, FiBookOpen } from 'react-icons/fi';
 import Hero from '../components/sections/Hero';
 import CTA from '../components/sections/CTA';
 import Section from '../components/ui/Section';
@@ -241,7 +241,61 @@ const HomePage = () => {
           </motion.div>
         </Container>
       </Section>
+      {/* Yilnan Academy — LIGHT, opening 2027 */}
+      <Section className="bg-yilnan-light">
+        <Container>
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="flex-1 w-full"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard shadow-lg">
+                <FiBookOpen className="absolute inset-0 m-auto w-16 h-16 md:w-20 md:h-20 text-yilnan-accent" />
+                <img
+                  src="/academy.jpg"
+                  alt="Yilnan Academy"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  className="relative z-10 h-full w-full object-cover"
+                />
+              </div>
+            </motion.div>
 
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="flex-1"
+            >
+              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-yilnan-accentOnLight bg-yilnan-accentSoft px-3 py-1 rounded-full mb-4">
+                Opening 2027
+              </span>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight text-yilnan-ink mb-3">
+                Yilnan Academy
+              </h2>
+              <p className="text-yilnan-inkMuted leading-relaxed mb-6 max-w-xl">
+                A world-class training academy in Jos, building the next generation of African
+                talent across two worlds — technology and hospitality. From software, AI, and
+                digital skills to professional culinary and hospitality training, learn by doing,
+                taught by people who build and run real businesses. Tech students even build real
+                websites for businesses through Yilnan Builds, our monthly giveaway.
+              </p>
+              <a
+                href="https://wa.me/2348164083309?text=Hi%20Yilnan%2C%20I'd%20like%20to%20register%20my%20interest%20in%20Yilnan%20Academy%20(opening%202027)."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-yilnan-accent px-6 py-3 text-sm font-semibold text-yilnan-accentDark transition hover:brightness-95"
+              >
+                Register your interest
+                <FiArrowRight />
+              </a>
+            </motion.div>
+          </div>
+        </Container>
+      </Section>
       {/* ===== LIGHT BLOCK END ===== */}
 
       {/* Yilnan Builds teaser — DARK, drama band */}
@@ -263,7 +317,8 @@ const HomePage = () => {
             </h2>
             <p className="text-yilnan-textMuted mb-6 max-w-xl mx-auto">
               Selected on need and story, not chance. One business a month gets a site built for
-              free — you only cover hosting.
+              free — you only cover hosting. From 2027, each build becomes a hands-on project for
+              Yilnan Academy students, mentored and fine-tuned by our team.
             </p>
             <MotionLink
               to="/yilnan-builds"
