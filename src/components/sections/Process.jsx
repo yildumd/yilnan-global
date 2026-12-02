@@ -52,7 +52,7 @@ const Process = () => {
   return (
     <Section id="process" className="bg-yilnan-light">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="text-xs uppercase tracking-wider font-semibold text-yilnan-accentOnLight">
+        <span className="text-sm font-semibold text-yilnan-accentOnLight">
           How we work
         </span>
         <motion.h2
@@ -60,7 +60,7 @@ const Process = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mt-4 mb-4 text-yilnan-ink"
+          className="font-display font-normal text-3xl md:text-4xl lg:text-5xl tracking-tight mt-3 mb-4 text-yilnan-ink"
         >
           A proven <span className="text-yilnan-accentOnLight">6‑step process</span>
         </motion.h2>
@@ -88,14 +88,14 @@ const Process = () => {
           >
             <div className="flex items-start gap-4">
               <div className="flex-shrink-0">
-                <div className="w-12 h-12 rounded-xl bg-yilnan-accent flex items-center justify-center text-yilnan-accentDark font-semibold text-xl">
+                <div className="w-12 h-12 rounded-xl bg-yilnan-accent flex items-center justify-center text-yilnan-base font-display text-xl">
                   {step.number}
                 </div>
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <step.icon className="w-5 h-5 text-yilnan-accentOnLight" />
-                  <h3 className="text-xl font-semibold text-yilnan-ink">{step.title}</h3>
+                  <h3 className="font-display text-xl text-yilnan-ink">{step.title}</h3>
                 </div>
                 <p className="text-yilnan-inkMuted text-sm leading-relaxed">
                   {step.description}

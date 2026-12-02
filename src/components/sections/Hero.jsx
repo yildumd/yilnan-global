@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const stats = [
-  { value: "2", label: "ventures owned" },
+  { value: "3", label: "ventures owned" },
   { value: "5", label: "live client products" },
   { value: "6+", label: "sectors" },
 ];
@@ -12,7 +12,7 @@ const fadeUp = {
   show: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
   }),
 };
 
@@ -23,8 +23,8 @@ export default function Hero() {
         <img
           src="/hero.jpg"
           alt=""
-          onError={(e) => { e.currentTarget.style.display = 'none'; }}
-          className="h-full w-full object-cover opacity-70"
+          onError={(e) => { e.currentTarget.style.display = "none"; }}
+          className="h-full w-full object-cover opacity-60"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-yilnan-base via-yilnan-base/92 to-yilnan-base/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-yilnan-base via-transparent to-yilnan-base/30" />
@@ -32,31 +32,21 @@ export default function Hero() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px]"
+        className="pointer-events-none absolute right-0 top-0 h-[520px] w-[520px]"
         style={{
           background:
-            "radial-gradient(circle at 70% 30%, rgba(245,158,11,0.16), transparent 65%)",
+            "radial-gradient(circle at 70% 30%, rgba(242,165,22,0.16), transparent 62%)",
         }}
       />
 
-      <div className="relative mx-auto flex min-h-[86vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-10">
+      <div className="relative mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-12">
         <div className="max-w-3xl">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-yilnan-accentBorder bg-yilnan-accentSoft px-3.5 py-1.5 text-xs tracking-wide text-yilnan-accent backdrop-blur-sm"
-          >
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-yilnan-accent" />
-            A global group — technology · food · trade
-          </motion.div>
-
           <motion.h1
             variants={fadeUp}
-            custom={1}
+            custom={0}
             initial="hidden"
             animate="show"
-            className="mb-6 text-4xl font-semibold leading-[1.05] tracking-tight text-yilnan-text sm:text-5xl md:text-6xl lg:text-7xl"
+            className="mb-7 font-display font-normal leading-[0.98] tracking-[-0.02em] text-yilnan-text text-[42px] sm:text-6xl md:text-7xl lg:text-[90px]"
           >
             We build world-class ventures
             <br />
@@ -66,33 +56,32 @@ export default function Hero() {
 
           <motion.p
             variants={fadeUp}
-            custom={2}
+            custom={1}
             initial="hidden"
             animate="show"
             className="mb-10 max-w-xl text-lg leading-relaxed text-yilnan-textMuted"
           >
-            Yilnan Global Concepts builds and backs ventures across technology,
-            food, and trade — from Nigeria to partners and markets worldwide. We
-            create our own products and build world-class software for businesses
-            everywhere. Your idea. Our code.
+            Yilnan Global Concepts designs, builds and grows digital ventures —
+            and the brands behind them — to a global standard. Our own products,
+            and the ones we build for ambitious people everywhere.
           </motion.p>
 
           <motion.div
             variants={fadeUp}
-            custom={3}
+            custom={2}
             initial="hidden"
             animate="show"
             className="flex flex-wrap items-center gap-3.5"
           >
             <Link
               to="/portfolio"
-              className="rounded-[10px] bg-yilnan-accent px-7 py-3.5 text-sm font-semibold text-yilnan-accentDark transition hover:brightness-95"
+              className="rounded-full bg-yilnan-accent px-7 py-3.5 text-sm font-semibold text-yilnan-base transition hover:bg-yilnan-accentHi"
             >
-              See our work →
+              See our work
             </Link>
             <Link
               to="/contact"
-              className="rounded-[10px] border border-yilnan-borderStrong px-7 py-3.5 text-sm font-medium text-yilnan-text backdrop-blur-sm transition hover:bg-yilnan-surface"
+              className="rounded-full border border-yilnan-line px-7 py-3.5 text-sm font-medium text-yilnan-text backdrop-blur-sm transition hover:border-yilnan-text"
             >
               Start a project
             </Link>
@@ -101,20 +90,20 @@ export default function Hero() {
 
         <motion.div
           variants={fadeUp}
-          custom={4}
+          custom={3}
           initial="hidden"
           animate="show"
-          className="mt-14 flex max-w-2xl border-t border-yilnan-border pt-6"
+          className="mt-16 flex max-w-2xl border-t border-yilnan-line pt-7"
         >
           {stats.map((s, i) => (
             <div
               key={s.label}
-              className={`flex-1 ${i < stats.length - 1 ? "border-r border-yilnan-border" : ""} px-4 first:pl-0`}
+              className={`flex-1 ${i < stats.length - 1 ? "border-r border-yilnan-line" : ""} px-5 first:pl-0`}
             >
-              <div className="text-3xl font-semibold tracking-tight text-yilnan-text sm:text-4xl">
+              <div className="font-display text-4xl font-medium tracking-tight text-yilnan-text sm:text-5xl">
                 {s.value}
               </div>
-              <div className="mt-0.5 text-sm text-yilnan-textFaint">{s.label}</div>
+              <div className="mt-1.5 text-sm text-yilnan-textFaint">{s.label}</div>
             </div>
           ))}
         </motion.div>

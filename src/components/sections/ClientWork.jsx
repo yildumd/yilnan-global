@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiServer, FiTruck, FiClipboard, FiActivity, FiShield, FiUsers } from 'react-icons/fi';
+import { FiArrowUpRight, FiServer, FiTruck, FiUsers } from 'react-icons/fi';
 import Section from '../ui/Section';
 
 const clientWork = [
@@ -27,37 +27,6 @@ const clientWork = [
     icon: FiTruck,
   },
   {
-    name: 'LevyTrack',
-    category: 'GovTech',
-    image: '/work/levytrack.jpg',
-    description:
-      'Digital trader registration and levy collection system for Plateau State informal markets.',
-    status: 'Government-partnership pathway',
-    tags: ['Flutter', 'Firebase', 'GovTech'],
-    icon: FiClipboard,
-  },
-  {
-    name: 'Yilnan HealthOS',
-    category: 'Health',
-    image: '/work/healthos.jpg',
-    description:
-      'Hospital management system for Hope Haven Hospital — seven department accounts, patient e-wallet, pharmacy inventory, and YILAI, an AI assistant.',
-    status: 'Deployed',
-    url: 'https://yilnan.vercel.app',
-    urlLabel: 'yilnan.vercel.app',
-    tags: ['React', 'Vite', 'Supabase', 'AI'],
-    icon: FiActivity,
-  },
-  {
-    name: 'GuardPath',
-    category: 'Security',
-    image: '/work/guardpath.jpg',
-    description: 'Community security intelligence platform for Plateau State.',
-    status: 'In development',
-    tags: ['React Native', 'Expo', 'Firebase'],
-    icon: FiShield,
-  },
-  {
     name: 'Lee & Ray Agency',
     category: 'Recruitment / Talent Solutions',
     image: '/work/lee-ray.jpg',
@@ -75,7 +44,7 @@ const ClientWork = () => {
   return (
     <Section id="client-work" className="bg-yilnan-light">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="text-xs uppercase tracking-wider font-semibold text-yilnan-accentOnLight">
+        <span className="text-sm font-semibold text-yilnan-accentOnLight">
           Our work
         </span>
         <motion.h2
@@ -83,7 +52,7 @@ const ClientWork = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mt-4 mb-4 text-yilnan-ink"
+          className="font-display font-normal text-4xl md:text-5xl tracking-tight mt-3 mb-4 text-yilnan-ink"
         >
           Client <span className="text-yilnan-accentOnLight">solutions</span>
         </motion.h2>
@@ -107,7 +76,7 @@ const ClientWork = () => {
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: index * 0.06, duration: 0.5 }}
             whileHover={{ y: -5 }}
-            className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard overflow-hidden group shadow-sm hover:shadow-lg transition-shadow"
+            className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard overflow-hidden group shadow-sm hover:shadow-xl transition-shadow"
           >
             {/* image banner */}
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-yilnan-light border-b border-yilnan-lightBorder">
@@ -123,10 +92,10 @@ const ClientWork = () => {
             <div className="p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <span className="text-xs font-mono text-yilnan-accentOnLight bg-yilnan-accentSoft px-2 py-1 rounded">
+                  <span className="text-xs font-medium text-yilnan-accentOnLight bg-yilnan-accent/10 px-2.5 py-1 rounded-full">
                     {project.category}
                   </span>
-                  <h3 className="text-xl font-semibold mt-3 mb-2 text-yilnan-ink">{project.name}</h3>
+                  <h3 className="font-display text-xl mt-3 mb-2 text-yilnan-ink">{project.name}</h3>
                 </div>
                 <div className="w-10 h-10 rounded-lg bg-yilnan-light border border-yilnan-lightBorder p-2 flex-shrink-0">
                   <project.icon className="w-full h-full text-yilnan-inkMuted" />
@@ -146,7 +115,7 @@ const ClientWork = () => {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs px-2 py-1 rounded-full bg-yilnan-light text-yilnan-inkMuted border border-yilnan-lightBorder"
+                    className="text-xs px-2.5 py-1 rounded-full bg-yilnan-light text-yilnan-inkMuted border border-yilnan-lightBorder"
                   >
                     {tag}
                   </span>
@@ -158,7 +127,7 @@ const ClientWork = () => {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-yilnan-accentOnLight hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-yilnan-accentOnLight hover:brightness-110 transition-all"
                 >
                   Visit {project.urlLabel}
                   <FiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

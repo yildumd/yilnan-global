@@ -4,22 +4,19 @@ import { Link, NavLink } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Container from '../ui/Container';
 
-const MotionLink = motion(Link);
-
 const navLinks = [
   { name: 'Home', to: '/' },
   { name: 'Portfolio', to: '/portfolio' },
   { name: 'Services', to: '/services' },
-  { name: 'Yilnan Builds', to: '/yilnan-builds' },
   { name: 'About', to: '/about' },
   { name: 'Contact', to: '/contact' },
 ];
 
 const linkClasses = ({ isActive }) =>
-  `relative text-sm lg:text-[15px] font-medium transition-colors after:absolute after:left-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-yilnan-accent after:transition-all after:duration-300 ${
+  `relative text-[15px] tracking-tight transition-colors after:absolute after:left-0 after:-bottom-1.5 after:h-px after:rounded-full after:bg-yilnan-accent after:transition-all after:duration-300 ${
     isActive
       ? 'text-yilnan-text after:w-full'
-      : 'text-yilnan-text/75 hover:text-yilnan-text after:w-0 hover:after:w-full'
+      : 'text-yilnan-textMuted hover:text-yilnan-text after:w-0 hover:after:w-full'
   }`;
 
 const Navbar = () => {
@@ -40,34 +37,35 @@ const Navbar = () => {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-yilnan-base/85 backdrop-blur-xl border-b border-yilnan-border shadow-lg'
+          ? 'bg-yilnan-base/80 backdrop-blur-xl border-b border-yilnan-line'
           : 'bg-gradient-to-b from-yilnan-base/70 to-transparent'
       }`}
     >
       <Container className={`transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
         <div className="flex items-center justify-between">
-          <MotionLink
-            to="/"
-            className="text-2xl md:text-3xl font-bold tracking-tight text-yilnan-text"
-            whileHover={{ scale: 1.04 }}
-          >
-            Yilnan<span className="text-yilnan-accent">.</span>
-          </MotionLink>
+          <Link to="/" aria-label="Yilnan Global Concepts" className="shrink-0">
+            <motion.img
+              src="/yilnan-logo.png"
+              alt="Yilnan Global Concepts"
+              whileHover={{ scale: 1.03 }}
+              className={`w-auto transition-all duration-300 ${scrolled ? 'h-7' : 'h-8'}`}
+            />
+          </Link>
 
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden md:flex items-center gap-7 lg:gap-9">
             {navLinks.map((link) => (
               <NavLink key={link.name} to={link.to} end={link.to === '/'} className={linkClasses}>
                 {link.name}
               </NavLink>
             ))}
-            <MotionLink
-              to="/contact"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="rounded-full bg-yilnan-accent px-5 py-2.5 text-sm font-semibold text-yilnan-accentDark transition hover:brightness-95"
-            >
-              Start a project →
-            </MotionLink>
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                to="/contact"
+                className="inline-block rounded-full bg-yilnan-accent px-5 py-2.5 text-sm font-semibold text-yilnan-base transition hover:bg-yilnan-accentHi"
+              >
+                Start a project
+              </Link>
+            </motion.div>
           </div>
 
           <button
@@ -86,7 +84,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-yilnan-base/97 backdrop-blur-xl border-b border-yilnan-border"
+            className="md:hidden bg-yilnan-base/97 backdrop-blur-xl border-b border-yilnan-line overflow-hidden"
           >
             <Container className="py-6">
               <div className="flex flex-col gap-2">
@@ -100,7 +98,7 @@ const Navbar = () => {
                       `py-3 px-4 rounded-lg text-base transition-colors ${
                         isActive
                           ? 'text-yilnan-text bg-yilnan-surface'
-                          : 'text-yilnan-text/75 hover:text-yilnan-text hover:bg-yilnan-surface'
+                          : 'text-yilnan-textMuted hover:text-yilnan-text hover:bg-yilnan-surface'
                       }`
                     }
                   >
@@ -110,9 +108,9 @@ const Navbar = () => {
                 <Link
                   to="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="mt-2 rounded-full bg-yilnan-accent px-5 py-3 text-sm font-semibold text-yilnan-accentDark text-center transition hover:brightness-95"
+                  className="mt-2 rounded-full bg-yilnan-accent px-5 py-3 text-sm font-semibold text-yilnan-base text-center transition hover:bg-yilnan-accentHi"
                 >
-                  Start a project →
+                  Start a project
                 </Link>
               </div>
             </Container>

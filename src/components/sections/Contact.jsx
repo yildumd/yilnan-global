@@ -20,7 +20,7 @@ const Contact = () => {
   return (
     <Section id="contact" className="bg-yilnan-light">
       <div className="text-center max-w-3xl mx-auto mb-12">
-        <span className="text-xs uppercase tracking-wider font-semibold text-yilnan-accentOnLight">
+        <span className="text-sm font-semibold text-yilnan-accentOnLight">
           Get in touch
         </span>
         <motion.h2
@@ -28,7 +28,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mt-4 mb-4 text-yilnan-ink"
+          className="font-display font-normal text-3xl md:text-4xl lg:text-5xl tracking-tight mt-3 mb-4 text-yilnan-ink"
         >
           Let's <span className="text-yilnan-accentOnLight">work together</span>
         </motion.h2>
@@ -52,22 +52,22 @@ const Contact = () => {
           className="space-y-4"
         >
           <a
-            href="mailto:dyildum@gmail.com"
+            href="mailto:david@yilnanglobal.com"
             className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard shadow-sm p-6 flex items-center gap-4 hover:shadow-md transition-shadow"
           >
-            <div className="w-12 h-12 rounded-xl bg-yilnan-accentSoft flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-yilnan-accent/10 flex items-center justify-center">
               <FiMail className="w-6 h-6 text-yilnan-accentOnLight" />
             </div>
             <div>
               <h3 className="text-sm text-yilnan-inkMuted">Email</h3>
-              <p className="text-yilnan-ink font-medium">dyildum@gmail.com</p>
+              <p className="text-yilnan-ink font-medium">david@yilnanglobal.com</p>
             </div>
           </a>
           <a
             href="tel:+2348164083309"
             className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard shadow-sm p-6 flex items-center gap-4 hover:shadow-md transition-shadow"
           >
-            <div className="w-12 h-12 rounded-xl bg-yilnan-accentSoft flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-yilnan-accent/10 flex items-center justify-center">
               <FiPhone className="w-6 h-6 text-yilnan-accentOnLight" />
             </div>
             <div>
@@ -76,7 +76,7 @@ const Contact = () => {
             </div>
           </a>
           <div className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard shadow-sm p-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-yilnan-accentSoft flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-yilnan-accent/10 flex items-center justify-center">
               <FiMapPin className="w-6 h-6 text-yilnan-accentOnLight" />
             </div>
             <div>
@@ -132,7 +132,7 @@ const Contact = () => {
             </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-yilnan-accent px-7 py-3.5 text-sm font-semibold text-yilnan-accentDark transition hover:brightness-95"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-yilnan-accent px-7 py-3.5 text-sm font-semibold text-yilnan-base transition hover:bg-yilnan-accentHi"
             >
               Send Message <FiSend />
             </button>

@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { FiCheckCircle, FiTarget, FiTrendingUp, FiUsers, FiBox, FiBriefcase, FiGift } from 'react-icons/fi';
+import { FiCheckCircle, FiTarget, FiTrendingUp, FiUsers, FiBox, FiBriefcase, FiBookOpen } from 'react-icons/fi';
 import Section from '../ui/Section';
 
 const About = () => {
   const stats = [
-    { icon: FiUsers, value: '2', label: 'Ventures Owned' },
-    { icon: FiTrendingUp, value: '5', label: 'Live Client Products' },
+    { icon: FiUsers, value: '3', label: 'Ventures Owned' },
+    { icon: FiTrendingUp, value: '6+', label: 'Products Shipped' },
     { icon: FiTarget, value: '6+', label: 'Sectors' },
   ];
 
@@ -15,20 +15,20 @@ const About = () => {
     {
       icon: FiBox,
       title: 'Our Ventures',
-      description: 'Products we own and run — AgriSync AI, Mbegu Flavours.',
+      description: 'Products we own and run — AgriSync AI, Mbegu Flavours, Rawa by Yilnan.',
       status: 'Live',
     },
     {
       icon: FiBriefcase,
       title: 'Client Solutions',
-      description: 'Software we build for businesses across Africa.',
+      description: 'Software we build for businesses across Africa and beyond.',
       status: 'Active',
     },
     {
-      icon: FiGift,
-      title: 'Yilnan Builds',
-      description: 'A free website for one selected business, every month.',
-      status: 'Monthly',
+      icon: FiBookOpen,
+      title: 'Yilnan Academy',
+      description: 'Training the next generation — technology and hospitality.',
+      status: 'Opening 2027',
     },
   ];
 
@@ -42,30 +42,29 @@ const About = () => {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-xs uppercase tracking-wider font-semibold text-yilnan-accentOnLight">
+          <span className="text-sm font-semibold text-yilnan-accentOnLight">
             Who we are
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mt-4 mb-6 text-yilnan-ink">
-            A group that builds — and{' '}
+          <h2 className="font-display font-normal text-3xl md:text-4xl lg:text-5xl tracking-tight mt-3 mb-6 text-yilnan-ink">
+            A studio that builds — and{' '}
             <span className="text-yilnan-accentOnLight">owns</span> — what it believes in.
           </h2>
           <p className="text-yilnan-inkMuted leading-relaxed mb-6">
-            Yilnan Global Concepts is a Jos-based group building across technology and food. We
-            don't just build software for hire — we build and run our own ventures, from an AI
-            agricultural platform to an export-grade spice brand. That's the difference: we back
-            our own ideas with the same code we write for yours.
+            Yilnan Global Concepts is a Jos-based venture studio building across technology, food and
+            creative AI. We don't just build software for hire — we build and run our own ventures,
+            from an AI agricultural platform to an export-grade spice brand and an AI design studio.
+            That's the difference: we back our own ideas with the same craft we bring to yours.
           </p>
           <p className="text-yilnan-inkMuted leading-relaxed mb-6">
             It started with a simple belief — that world-class products can be built from Plateau
-            State, for Nigeria and the wider African market. Since then we've shipped platforms
-            across agriculture, health, logistics, governance, security, and food — and we're
-            expanding into trade and distribution. Some we own. Some we built for clients. All of
-            them solve real, local problems.
+            State, for Nigeria and the wider world. Since then we've shipped platforms across
+            agriculture, health, logistics, commerce and food. Some we own. Some we built for
+            clients. All of them solve real problems.
           </p>
           <p className="text-yilnan-inkMuted leading-relaxed mb-8">
             When you work with Yilnan, you're not handing your idea to a shop that's never carried
-            the risk itself. We know what it takes to launch, run, and grow a real product —
-            because we do it with our own. Your idea. Our code.
+            the risk itself. We know what it takes to launch, run and grow a real product — because
+            we do it with our own.
           </p>
 
           {/* Quick values list */}
@@ -90,7 +89,7 @@ const About = () => {
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
                 <stat.icon className="w-6 h-6 text-yilnan-accentOnLight mx-auto mb-2" />
-                <div className="text-2xl font-semibold text-yilnan-ink">{stat.value}</div>
+                <div className="font-display text-3xl text-yilnan-ink">{stat.value}</div>
                 <div className="text-xs text-yilnan-inkMuted">{stat.label}</div>
               </div>
             ))}
@@ -113,7 +112,7 @@ const About = () => {
             <div className="space-y-4">
               {groupStructure.map((item) => (
                 <div key={item.title} className="bg-yilnan-light rounded-xl p-4 flex items-start gap-3 border border-yilnan-lightBorder">
-                  <div className="w-9 h-9 rounded-lg bg-yilnan-accentSoft border border-yilnan-accentBorder flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-yilnan-accent/10 border border-yilnan-accent/30 flex items-center justify-center flex-shrink-0">
                     <item.icon className="w-4 h-4 text-yilnan-accentOnLight" />
                   </div>
                   <div className="flex-1 min-w-0">

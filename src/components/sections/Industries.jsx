@@ -20,7 +20,7 @@ const industries = [
   {
     icon: FiHeart,
     name: 'Health',
-    description: 'Hospital management and patient systems — Yilnan HealthOS',
+    description: 'Hospital management and patient systems',
   },
   {
     icon: FiTruck,
@@ -30,12 +30,12 @@ const industries = [
   {
     icon: FiBriefcase,
     name: 'Government',
-    description: 'Revenue and registration systems — LevyTrack',
+    description: 'Revenue and registration systems',
   },
   {
     icon: FiShield,
     name: 'Security',
-    description: 'Community safety intelligence — GuardPath',
+    description: 'Community safety intelligence platforms',
   },
   {
     icon: FiCoffee,
@@ -58,7 +58,7 @@ const Industries = () => {
   return (
     <Section id="industries" className="bg-yilnan-light">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="text-xs uppercase tracking-wider font-semibold text-yilnan-accentOnLight">
+        <span className="text-sm font-semibold text-yilnan-accentOnLight">
           Where we work
         </span>
         <motion.h2
@@ -66,7 +66,7 @@ const Industries = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mt-4 mb-4 text-yilnan-ink"
+          className="font-display font-normal text-4xl md:text-5xl tracking-tight mt-3 mb-4 text-yilnan-ink"
         >
           Building across Africa's{' '}
           <span className="text-yilnan-accentOnLight">key sectors</span>
@@ -93,10 +93,10 @@ const Industries = () => {
             whileHover={{ y: -6, transition: { duration: 0.2 } }}
             className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard p-5 text-center group cursor-pointer shadow-sm hover:shadow-md transition-all"
           >
-            <div className="w-14 h-14 rounded-2xl bg-yilnan-light border border-yilnan-lightBorder p-3 mx-auto mb-4 group-hover:border-yilnan-accentBorder transition-colors">
+            <div className="w-14 h-14 rounded-2xl bg-yilnan-light border border-yilnan-lightBorder p-3 mx-auto mb-4 group-hover:border-yilnan-accent/40 transition-colors">
               <industry.icon className="w-full h-full text-yilnan-inkMuted group-hover:text-yilnan-accentOnLight transition-colors" />
             </div>
-            <h3 className="text-lg font-semibold mb-2 text-yilnan-ink">{industry.name}</h3>
+            <h3 className="font-display text-lg mb-2 text-yilnan-ink">{industry.name}</h3>
             <p className="text-xs text-yilnan-inkMuted">{industry.description}</p>
           </motion.div>
         ))}
