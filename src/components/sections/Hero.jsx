@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 const stats = [
   { value: "3", label: "ventures owned" },
-  { value: "5", label: "live client products" },
-  { value: "6+", label: "sectors" },
+  { value: "6+", label: "products shipped" },
+  { value: "6", label: "sectors, one studio" },
 ];
 
 const fadeUp = {
@@ -19,27 +19,24 @@ const fadeUp = {
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-yilnan-base">
-      <div className="absolute inset-0" aria-hidden="true">
-        <img
-          src="/hero.jpg"
-          alt=""
-          onError={(e) => { e.currentTarget.style.display = "none"; }}
-          className="h-full w-full object-cover opacity-60"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-yilnan-base via-yilnan-base/92 to-yilnan-base/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-yilnan-base via-transparent to-yilnan-base/30" />
+      {/* Designed background — needs no image */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <span className="yx-blob yx-b1" />
+        <span className="yx-blob yx-b2" />
+        <span className="yx-grid absolute inset-0" />
       </div>
 
-      <div
+      {/* Optional hero image: shows if you add /hero.jpg, otherwise hidden */}
+      <img
+        src="/hero.jpg"
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-[520px] w-[520px]"
-        style={{
-          background:
-            "radial-gradient(circle at 70% 30%, rgba(242,165,22,0.16), transparent 62%)",
-        }}
+        onError={(e) => { e.currentTarget.style.display = "none"; }}
+        className="absolute inset-0 h-full w-full object-cover opacity-[0.18] mix-blend-luminosity"
       />
+      <div className="absolute inset-0 bg-gradient-to-t from-yilnan-base via-yilnan-base/50 to-transparent" />
 
-      <div className="relative mx-auto flex min-h-[90vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-12">
+      <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-6 pt-28 pb-12">
         <div className="max-w-3xl">
           <motion.h1
             variants={fadeUp}
@@ -108,6 +105,31 @@ export default function Hero() {
           ))}
         </motion.div>
       </div>
+
+      <style>{`
+        .yx-grid {
+          background-image:
+            linear-gradient(rgba(244,238,228,0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(244,238,228,0.045) 1px, transparent 1px);
+          background-size: 60px 60px;
+          -webkit-mask-image: radial-gradient(circle at 55% 28%, #000 8%, transparent 68%);
+          mask-image: radial-gradient(circle at 55% 28%, #000 8%, transparent 68%);
+        }
+        .yx-blob { position: absolute; border-radius: 9999px; filter: blur(80px); }
+        .yx-b1 {
+          width: 580px; height: 580px; right: -150px; top: -190px;
+          background: radial-gradient(circle, rgba(242,165,22,0.45), transparent 60%);
+          animation: yxFloat1 18s ease-in-out infinite;
+        }
+        .yx-b2 {
+          width: 480px; height: 480px; left: -140px; bottom: -180px;
+          background: radial-gradient(circle, rgba(242,165,22,0.16), transparent 60%);
+          animation: yxFloat2 22s ease-in-out infinite;
+        }
+        @keyframes yxFloat1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-40px,34px); } }
+        @keyframes yxFloat2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(34px,-30px); } }
+        @media (prefers-reduced-motion: reduce) { .yx-b1, .yx-b2 { animation: none; } }
+      `}</style>
     </section>
   );
 }

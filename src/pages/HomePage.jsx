@@ -1,6 +1,12 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiArrowUpRight, FiSun, FiBox, FiZap, FiBookOpen } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiSun, FiBox, FiZap, FiCoffee, FiCode, FiMusic } from 'react-icons/fi';
+
+const academySchools = [
+  { icon: FiCoffee, label: 'Hospitality & Culinary' },
+  { icon: FiCode, label: 'Technology' },
+  { icon: FiMusic, label: 'Music' },
+];
 import Hero from '../components/sections/Hero';
 import CTA from '../components/sections/CTA';
 import Section from '../components/ui/Section';
@@ -17,22 +23,26 @@ const sectors = ['Agriculture', 'Food & Flavour', 'Creative AI', 'Logistics', 'C
 const ventures = [
   {
     icon: FiSun,
-    image: '/ventures/agrisync.jpg',
     category: 'AgriTech',
+    image: '/ventures/agrisync.jpg',
     title: 'AI-powered agriculture, built in Jos.',
     description:
       'AI crop diagnosis, a produce marketplace, soil intelligence and farm GPS registration — all in one platform.',
     url: 'https://agrisyncai.farm',
     urlLabel: 'agrisyncai.farm',
+    banner: 'linear-gradient(140deg,#14301d 0%,#0e2114 70%)',
+    glow: 'rgba(242,165,22,0.26)',
   },
   {
     icon: FiBox,
-    image: '/ventures/mbegu.jpg',
     category: 'Food & Spice',
+    image: '/ventures/mbegu.jpg',
     title: 'Export-grade Nigerian spice.',
     description:
       'Pepper Soup Spice, Mai Suya, and Naija Everyday — blended and packed from our own factory in Jos.',
     status: 'Factory complete · launching December 2026',
+    banner: 'linear-gradient(140deg,#3a1a10 0%,#23120b 70%)',
+    glow: 'rgba(214,92,38,0.3)',
   },
   {
     icon: FiZap,
@@ -41,7 +51,9 @@ const ventures = [
     description:
       'Rawa is our AI design & video studio — turning a logo and a line of text into studio-grade graphics and motion. Animate your story.',
     status: 'Live',
-    brand: { bg: 'bg-gradient-to-br from-[#1a1206] to-[#2a1a08]', logo: '/rawa-icon.png' },
+    banner: 'linear-gradient(140deg,#2a1708 0%,#3a1f0a 70%)',
+    glow: 'rgba(255,90,31,0.32)',
+    logo: '/rawa-logo-dark.png',
   },
 ];
 
@@ -115,22 +127,31 @@ const HomePage = () => {
                   variants={fadeUp}
                   className="flex-1 w-full"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-yilnan-lightBorder shadow-lg">
-                    {venture.brand ? (
-                      <div className={`flex h-full w-full items-center justify-center ${venture.brand.bg}`}>
-                        <img src={venture.brand.logo} alt={venture.title} className="h-28 w-auto drop-shadow-lg" />
-                      </div>
+                  <div
+                    className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-yilnan-lightBorder shadow-xl"
+                    style={{ background: venture.banner }}
+                  >
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: `radial-gradient(80% 80% at 75% 15%, ${venture.glow}, transparent 60%)` }}
+                    />
+                    {venture.logo ? (
+                      <img src={venture.logo} alt={venture.title} className="absolute inset-0 m-auto w-[72%] max-w-[300px] object-contain drop-shadow-2xl" />
                     ) : (
-                      <div className="relative h-full w-full bg-yilnan-lightCard">
-                        <venture.icon className="absolute inset-0 m-auto w-16 h-16 md:w-20 md:h-20 text-yilnan-accent" />
-                        <img
-                          src={venture.image}
-                          alt={venture.title}
-                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                          className="relative z-10 h-full w-full object-cover"
-                        />
-                      </div>
+                      <venture.icon className="absolute inset-0 m-auto w-20 h-20 text-white/85" />
                     )}
+                    {venture.image && (
+                      <img
+                        src={venture.image}
+                        alt={venture.title}
+                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        className="absolute inset-0 z-10 h-full w-full object-cover"
+                      />
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 z-[15] h-20 bg-gradient-to-t from-black/45 to-transparent" />
+                    <span className="absolute left-6 bottom-5 z-20 text-xs font-medium tracking-wide text-white/85">
+                      {venture.category}
+                    </span>
                   </div>
                 </motion.div>
 
@@ -248,14 +269,22 @@ const HomePage = () => {
               variants={fadeUp}
               className="flex-1 w-full"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard shadow-lg">
-                <FiBookOpen className="absolute inset-0 m-auto w-16 h-16 md:w-20 md:h-20 text-yilnan-accent" />
-                <img
-                  src="/academy.jpg"
-                  alt="Yilnan Academy"
-                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  className="relative z-10 h-full w-full object-cover"
+              <div
+                className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-yilnan-lightBorder shadow-xl"
+                style={{ background: 'linear-gradient(140deg,#102a52 0%,#0a1226 70%)' }}
+              >
+                <div
+                  className="absolute inset-0"
+                  style={{ background: 'radial-gradient(80% 80% at 70% 20%, rgba(60,110,255,0.3), transparent 60%)' }}
                 />
+                <img
+                  src="/yilnan-academy-logo.png"
+                  alt="Yilnan Academy"
+                  className="absolute inset-0 m-auto w-[78%] max-w-[360px] object-contain drop-shadow-xl"
+                />
+                <span className="absolute left-6 bottom-5 text-xs font-medium tracking-wide text-white/70">
+                  Education · Opening 2027
+                </span>
               </div>
             </motion.div>
 
@@ -274,10 +303,21 @@ const HomePage = () => {
               </h2>
               <p className="text-yilnan-inkMuted leading-relaxed mb-6 max-w-xl">
                 A world-class training academy in Jos, building the next generation of African
-                talent across two worlds — technology and hospitality. From software, AI and digital
-                skills to professional culinary and hospitality training, students learn by doing,
-                taught by people who build and run real businesses.
+                talent across three schools. Students learn by doing — taught by people who build
+                and run real businesses.
               </p>
+
+              <div className="flex flex-wrap gap-x-6 gap-y-3 mb-7">
+                {academySchools.map((s) => (
+                  <div key={s.label} className="flex items-center gap-2 text-sm text-yilnan-ink">
+                    <span className="w-8 h-8 rounded-lg bg-yilnan-accent/10 border border-yilnan-accent/20 flex items-center justify-center">
+                      <s.icon className="w-4 h-4 text-yilnan-accentOnLight" />
+                    </span>
+                    {s.label}
+                  </div>
+                ))}
+              </div>
+
               <a
                 href="https://wa.me/2348164083309?text=Hi%20Yilnan%2C%20I'd%20like%20to%20register%20my%20interest%20in%20Yilnan%20Academy%20(opening%202027)."
                 target="_blank"

@@ -14,29 +14,35 @@ const clientWork = [
     urlLabel: 'bethstreamsolutions.com',
     tags: ['React', 'Vite', 'Firebase', 'Cloudinary'],
     icon: FiServer,
+    banner: 'linear-gradient(140deg,#102033 0%,#0b1626 70%)',
+    glow: 'rgba(80,160,255,0.26)',
   },
   {
     name: 'Ryaniva',
     category: 'Logistics',
     image: '/work/ryaniva.jpg',
     description: 'Logistics platform built for a growing delivery operation.',
-    status: 'Alpha · Play Store closed testing',
+    status: 'Live on Play Store · iOS pending',
     url: 'https://ryaniva.com.ng',
     urlLabel: 'ryaniva.com.ng',
     tags: ['Logistics', 'Mobile'],
     icon: FiTruck,
+    banner: 'linear-gradient(140deg,#13261f 0%,#0c1711 70%)',
+    glow: 'rgba(60,200,140,0.26)',
   },
   {
     name: 'Lee & Ray Agency',
-    category: 'Recruitment / Talent Solutions',
+    category: 'Recruitment / Talent',
     image: '/work/lee-ray.jpg',
     description:
-      'Recruitment and talent outsourcing agency connecting businesses with vetted African talent. Built as a multi-page marketing site with WhatsApp enquiry, a talent-pool signup, and services/contact pages.',
+      'Recruitment and talent outsourcing agency connecting businesses with vetted African talent — marketing site with WhatsApp enquiry and a talent-pool signup.',
     status: 'Live',
     url: 'https://lee-ray-agency.vercel.app/',
     urlLabel: 'lee-ray-agency.vercel.app',
-    tags: ['Web', 'Marketing Site', 'WhatsApp Integration'],
+    tags: ['Web', 'Marketing Site', 'WhatsApp'],
     icon: FiUsers,
+    banner: 'linear-gradient(140deg,#2a1708 0%,#1b0f05 70%)',
+    glow: 'rgba(242,165,22,0.28)',
   },
 ];
 
@@ -44,9 +50,7 @@ const ClientWork = () => {
   return (
     <Section id="client-work" className="bg-yilnan-light">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="text-sm font-semibold text-yilnan-accentOnLight">
-          Our work
-        </span>
+        <span className="text-sm font-semibold text-yilnan-accentOnLight">Our work</span>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -75,36 +79,33 @@ const ClientWork = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: index * 0.06, duration: 0.5 }}
-            whileHover={{ y: -5 }}
+            whileHover={{ y: -6 }}
             className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard overflow-hidden group shadow-sm hover:shadow-xl transition-shadow"
           >
-            {/* image banner */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-yilnan-light border-b border-yilnan-lightBorder">
-              <project.icon className="absolute inset-0 m-auto w-12 h-12 text-yilnan-accent" />
-              <img
-                src={project.image}
-                alt={project.name}
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                className="relative z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            {/* Banner: designed gradient fallback + your real photo on top when present */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: project.banner }}>
+              <div
+                className="absolute inset-0"
+                style={{ background: `radial-gradient(85% 85% at 78% 12%, ${project.glow}, transparent 60%)` }}
               />
+              <project.icon className="absolute inset-0 m-auto w-12 h-12 text-white/80" />
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-x-0 bottom-0 z-[15] h-16 bg-gradient-to-t from-black/45 to-transparent" />
+              <span className="absolute left-5 bottom-4 z-20 text-[11px] font-medium tracking-wide text-white/85">
+                {project.category}
+              </span>
             </div>
 
             <div className="p-6">
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <span className="text-xs font-medium text-yilnan-accentOnLight bg-yilnan-accent/10 px-2.5 py-1 rounded-full">
-                    {project.category}
-                  </span>
-                  <h3 className="font-display text-xl mt-3 mb-2 text-yilnan-ink">{project.name}</h3>
-                </div>
-                <div className="w-10 h-10 rounded-lg bg-yilnan-light border border-yilnan-lightBorder p-2 flex-shrink-0">
-                  <project.icon className="w-full h-full text-yilnan-inkMuted" />
-                </div>
-              </div>
-
-              <p className="text-yilnan-inkMuted text-sm leading-relaxed mb-4">
-                {project.description}
-              </p>
+              <h3 className="font-display text-xl text-yilnan-ink mb-2">{project.name}</h3>
+              <p className="text-yilnan-inkMuted text-sm leading-relaxed mb-4">{project.description}</p>
 
               <div className="flex items-center gap-2 text-sm mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500" />

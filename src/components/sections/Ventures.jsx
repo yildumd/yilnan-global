@@ -5,25 +5,29 @@ import Section from '../ui/Section';
 const ventures = [
   {
     name: 'AgriSync AI',
-    category: 'AgriTech',
+    category: 'Agriculture · AI',
     image: '/ventures/agrisync.jpg',
     description:
-      'AI-powered agricultural platform for African farmers — AI crop diagnosis, a produce marketplace, farm GPS registration, soil intelligence, and SOS safety, delivered as a PWA with an Android app.',
+      "An agronomist in every farmer's pocket — AI crop diagnosis, soil intelligence and a marketplace, built for the realities of African farming.",
     status: 'Live',
     url: 'https://agrisyncai.farm',
     urlLabel: 'agrisyncai.farm',
     tags: ['React', 'Vite', 'Firebase', 'Capacitor', 'AI'],
     icon: FiSun,
+    banner: 'linear-gradient(140deg,#14301d 0%,#0e2114 70%)',
+    glow: 'rgba(242,165,22,0.26)',
   },
   {
     name: 'Mbegu Flavours',
-    category: 'Food & Spice',
+    category: 'Food · Brand',
     image: '/ventures/mbegu.jpg',
     description:
-      "Yilnan's export-grade spice brand, built from a completed factory in Jos — Pepper Soup Spice, Mai Suya (Classic & Hot), and Naija Everyday blends.",
+      'A premium Nigerian spice brand bringing bold, authentic flavour to kitchens at home and abroad — rooted here, made for everywhere.',
     status: 'Factory complete · launching December 2026',
     tags: ['Export-grade', 'Spice Blends', 'Food Production'],
     icon: FiBox,
+    banner: 'linear-gradient(140deg,#3a1a10 0%,#23120b 70%)',
+    glow: 'rgba(214,92,38,0.3)',
   },
   {
     name: 'Rawa by Yilnan',
@@ -33,10 +37,9 @@ const ventures = [
     status: 'Live',
     tags: ['Design', 'Video', 'Creative AI'],
     icon: FiZap,
-    brand: {
-      bg: 'bg-gradient-to-br from-[#FFF3EC] to-[#FFE3D4]',
-      logo: '/rawa-icon.png',
-    },
+    banner: 'linear-gradient(140deg,#2a1708 0%,#3a1f0a 70%)',
+    glow: 'rgba(255,90,31,0.32)',
+    logo: '/rawa-logo-dark.png',
   },
 ];
 
@@ -44,9 +47,7 @@ const Ventures = () => {
   return (
     <Section id="ventures" className="bg-yilnan-light">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="text-sm font-semibold text-yilnan-accentOnLight">
-          Our ventures
-        </span>
+        <span className="text-sm font-semibold text-yilnan-accentOnLight">Our ventures</span>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -75,48 +76,41 @@ const Ventures = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: index * 0.08, duration: 0.6 }}
-            whileHover={{ y: -5 }}
-            className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard overflow-hidden group shadow-lg hover:shadow-xl transition-shadow"
+            whileHover={{ y: -6 }}
+            className="rounded-2xl border border-yilnan-lightBorder bg-yilnan-lightCard overflow-hidden group shadow-lg hover:shadow-2xl transition-shadow"
           >
-            {/* banner */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-yilnan-lightBorder">
-              {venture.brand ? (
-                <div className={`flex h-full w-full items-center justify-center ${venture.brand.bg}`}>
-                  <img src={venture.brand.logo} alt={venture.name} className="h-24 w-auto drop-shadow-sm" />
-                </div>
+            {/* Banner: designed gradient fallback + your real photo on top when present */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ background: venture.banner }}>
+              <div
+                className="absolute inset-0"
+                style={{ background: `radial-gradient(85% 85% at 78% 12%, ${venture.glow}, transparent 60%)` }}
+              />
+              {venture.logo ? (
+                <img
+                  src={venture.logo}
+                  alt={venture.name}
+                  className="absolute inset-0 m-auto w-[78%] max-w-[260px] object-contain drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
+                />
               ) : (
-                <div className="relative h-full w-full bg-yilnan-light">
-                  <venture.icon className="absolute inset-0 m-auto w-14 h-14 text-yilnan-accent" />
-                  <img
-                    src={venture.image}
-                    alt={venture.name}
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    className="relative z-10 h-full w-full object-cover"
-                  />
-                </div>
+                <venture.icon className="absolute inset-0 m-auto w-14 h-14 text-white/80" />
               )}
+              {venture.image && (
+                <img
+                  src={venture.image}
+                  alt={venture.name}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-x-0 bottom-0 z-[15] h-16 bg-gradient-to-t from-black/45 to-transparent" />
+              <span className="absolute left-5 bottom-4 z-20 text-[11px] font-medium tracking-wide text-white/85">
+                {venture.category}
+              </span>
             </div>
 
             <div className="p-6 md:p-7">
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <span className="text-xs font-medium text-yilnan-accentOnLight bg-yilnan-accent/10 px-2.5 py-1 rounded-full">
-                    {venture.category}
-                  </span>
-                  <h3 className="font-display text-2xl mt-3 mb-2 text-yilnan-ink">{venture.name}</h3>
-                </div>
-                <div className="w-10 h-10 rounded-lg bg-yilnan-light border border-yilnan-lightBorder p-1.5 flex-shrink-0 flex items-center justify-center">
-                  {venture.brand ? (
-                    <img src={venture.brand.logo} alt="" className="w-full h-full object-contain rounded" />
-                  ) : (
-                    <venture.icon className="w-full h-full text-yilnan-inkMuted" />
-                  )}
-                </div>
-              </div>
-
-              <p className="text-yilnan-inkMuted text-sm leading-relaxed mb-4">
-                {venture.description}
-              </p>
+              <h3 className="font-display text-2xl text-yilnan-ink mb-2">{venture.name}</h3>
+              <p className="text-yilnan-inkMuted text-sm leading-relaxed mb-4">{venture.description}</p>
 
               <div className="flex items-center gap-2 text-sm mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
