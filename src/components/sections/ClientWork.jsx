@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiServer, FiTruck, FiUsers } from 'react-icons/fi';
+import { FiArrowUpRight, FiServer, FiTruck, FiUsers, FiDroplet } from 'react-icons/fi';
 import Section from '../ui/Section';
 
 const clientWork = [
@@ -43,6 +43,20 @@ const clientWork = [
     icon: FiUsers,
     banner: 'linear-gradient(140deg,#2a1708 0%,#1b0f05 70%)',
     glow: 'rgba(242,165,22,0.28)',
+  },
+  {
+    name: 'Marsherep Integrated Farm',
+    category: 'Agriculture · Aquaculture',
+    image: '/work/marsherep.jpg',
+    description:
+      'Website for a catfish farm in Pankshin — product showcase from fingerlings to smoked fish, with WhatsApp ordering.',
+    status: 'Live',
+    url: 'https://marsherepfarms.com',
+    urlLabel: 'marsherepfarms.com',
+    tags: ['Next.js', 'Web', 'WhatsApp'],
+    icon: FiDroplet,
+    banner: 'linear-gradient(140deg,#0e2a24 0%,#09191a 70%)',
+    glow: 'rgba(45,200,170,0.26)',
   },
 ];
 
